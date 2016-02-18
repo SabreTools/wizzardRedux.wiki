@@ -1,116 +1,119 @@
-Plan:
-	Database (Current) - 
-		checksums (checksums for all files)
-			parent (systems.id)
-			size
-			crc
-			md5
-			sha1
-		datfiles (datfiles that have already been imported into the system)
-			id [auto]
-			file
-			source
-			manufactor
-			system
-			section
-			version
-			finish
-			imported
-			fixed
-			missing
-			total
-		files (all files in the database, with unique ids for collisions)
-			id [auto]
-			parent
-			name
-			size
-			crc
-			md5
-			sha1
-			type
-		games (UKNOWN, populated by a Manufactor - System combination, a normalized internal name, an ID, and a parent
-			id [auto]
-			parent
-			name
-			lowname
-		systems (List of all systems... pretty self explanatory)
-			id [auto]
-			manufactor
-			system
-			
-	Database (Proposed) - 
-		checksums
-			file (file.id)
-			size
-			crc
-			md5
-			sha1
-		files
-			id [auto]
-			setid (games.id)
-			name
-			type [defaults to "rom"]
-		games
-			id [auto]
-			system (systems.id)
-			name
-			source (sources.id)
-		systems
-			id [auto]
-			manufacturer
-			system
-		sources
-			id [auto]
-			name
-			lastupdated
-		urls
-			id (sources.id)
-			url			
-			
-		Adding a set (without set duplication):
-			this assumes you've already gotten the source ID somehow. otherwise use the bracketed code
-			[
-			%source% = SELECT id FROM source WHERE name=%name%
-			]
+# Plan:
+
+`
+Database (Current) - 
+	checksums (checksums for all files)
+		parent (systems.id)
+		size
+		crc
+		md5
+		sha1
+	datfiles (datfiles that have already been imported into the system)
+		id [auto]
+		file
+		source
+		manufactor
+		system
+		section
+		version
+		finish
+		imported
+		fixed
+		missing
+		total
+	files (all files in the database, with unique ids for collisions)
+		id [auto]
+		parent
+		name
+		size
+		crc
+		md5
+		sha1
+		type
+	games (UKNOWN, populated by a Manufactor - System combination, a normalized internal name, an ID, and a parent
+		id [auto]
+		parent
+		name
+		lowname
+	systems (List of all systems... pretty self explanatory)
+		id [auto]
+		manufactor
+		system
+`
+
+`		
+Database (Proposed) - 
+	checksums
+		file (file.id)
+		size
+		crc
+		md5
+		sha1
+	files
+		id [auto]
+		setid (games.id)
+		name
+		type [defaults to "rom"]
+	games
+		id [auto]
+		system (systems.id)
+		name
+		source (sources.id)
+	systems
+		id [auto]
+		manufacturer
+		system
+	sources
+		id [auto]
+		name
+		lastupdated
+		url
+`
+
+Adding a set (without set duplication):
+	this assumes you've already gotten the source ID somehow. otherwise use the bracketed code
+	[
+	%source% = SELECT id FROM source WHERE name=%name%
+	]
 		
-			SELECT id FROM games WHERE system="%system%" AND name="%name%" AND source="%source%";
-			if returned set is empty, then the set does not exist. assume the dropdown to add a file already populates with the correct system.id
-			INSERT INTO games (system, name, source) VALUES (
-				%sysid%,
-				%name%,
-				%sourceid%
-			);
-			%setid% = SELECT SCOPE_IDENTITY();
-			foreach (file in game)
-			{
-				INSERT INTO files (set, name, type) VALUES (
-					%setid%,
-					%filename%,
-					%type%
-				);
-				%fileid% = SELECT SCOPE_IDENTITY();
-				INSERT INTO checksums (file, size, crc, md5, sha1) VALUES (
-					%fileid%,
-					%size%,
-					%crc32%,
-					%md5%,
-					%sha1%
-				);
-			}
+	SELECT id FROM games WHERE system="%system%" AND name="%name%" AND source="%source%";
+	if returned set is empty, then the set does not exist. assume the dropdown to add a file already populates with the correct system.id
+	INSERT INTO games (system, name, source) VALUES (
+		%sysid%,
+		%name%,
+		%sourceid%
+	);
+	%setid% = SELECT SCOPE_IDENTITY();
+	foreach (file in game)
+	{
+		INSERT INTO files (set, name, type) VALUES (
+			%setid%,
+			%filename%,
+			%type%
+		);
+		%fileid% = SELECT SCOPE_IDENTITY();
+		INSERT INTO checksums (file, size, crc, md5, sha1) VALUES (
+			%fileid%,
+			%size%,
+			%crc32%,
+			%md5%,
+			%sha1%
+		);
+	}
 			
-		Retrieving a System DAT (merged):
-			this assumes you've already gotten the system ID somehow. otherwise use the bracketed code
-			[
-			%sysid% = SELECT id FROM systems WHERE manufacturer="%manu%" AND system="%name%"
-			]
-		
-			SELECT games.name, games.source, files.name, files.type, checksums.crc, checksums.md5, checksums.sha1
-			FROM systems
-			JOIN games
+Retrieving a System DAT (merged):
+	this assumes you've already gotten the system ID somehow. otherwise use the bracketed code
+	[
+	%sysid% = SELECT id FROM systems WHERE manufacturer="%manu%" AND system="%name%"
+	]
+	
+	SELECT games.name, games.source, files.name, files.type, checksums.crc, checksums.md5, checksums.sha1
+		FROM systems
+		JOIN games
 			ON systems.id=games.system
-			JOIN files
+		JOIN files
 			ON games.id=files.set
-			JOIN checksums
+		JOIN checksums
 			ON files.id=checksums.file
 			WHERE systems.id=%sysid%
 			
