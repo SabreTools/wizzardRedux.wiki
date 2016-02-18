@@ -68,41 +68,6 @@
 			name
 			lastupdated
 			url
-
-
-**Adding a set (without set duplication):**
-	this assumes you've already gotten the source ID somehow. otherwise use the bracketed code
-
-	[
-	%source% = SELECT id FROM source WHERE name=%name%
-	]
-		
-	SELECT id FROM games WHERE system="%system%" AND name="%name%" AND source="%source%";
-
-if returned set is empty, then the set does not exist. assume the dropdown to add a file already populates with the correct system.id
-
-	INSERT INTO games (system, name, source) VALUES (
-		%sysid%,
-		%name%,
-		%sourceid%
-	);
-	%setid% = SELECT SCOPE_IDENTITY();
-	foreach (file in game)
-	{
-		INSERT INTO files (set, name, type) VALUES (
-			%setid%,
-			%filename%,
-			%type%
-		);
-		%fileid% = SELECT SCOPE_IDENTITY();
-		INSERT INTO checksums (file, size, crc, md5, sha1) VALUES (
-			%fileid%,
-			%size%,
-			%crc32%,
-			%md5%,
-			%sha1%
-		);
-	}
 			
 **Retrieving a System DAT (merged):**
 	this assumes you've already gotten the system ID somehow. otherwise use the bracketed code
