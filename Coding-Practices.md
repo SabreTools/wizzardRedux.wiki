@@ -32,11 +32,13 @@
 
 * Use the following examples for spacing that should be followed:
 
+**EXAMPLES**
+
     foreach ($x = 0; $x < 5; $x++)
     $x = explode("/n", $array)
+    if ($x == 5 || ($x + 5 < 11 && $x + 3 < 8))
     $x = array[$x]
     $x = array[$x - 1]
-    if ($x == 5 || ($x + 5 < 11 && $x + 3 < 8))
 
 * Comment code as often as necessary to clarify what functions or code blocks do.
 * Avoid duplicating code. If the code is used within the same page multiple times, create a function and abstract it. Similarly, if code is duplicated across multiple pages, either put a function in one of the pages and call it from the other, or create a helper page and put the function in there.
