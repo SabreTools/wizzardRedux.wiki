@@ -1,6 +1,6 @@
 **Old Format**
 
-WoD originally created all DATs in this format so they would be compatable with RomVault. RV has since been updated (I think), so it should no longer be needed. It is included in the code base as import and export for now.
+WoD originally created all DATs in this format so they would be compatable with RomVault. RV has since been updated (I think), so it should no longer be needed. It is included in the code base as import and export for now. All information below is sourced from [http://www.logiqx.com/DatFAQs/CMPro.php](http://www.logiqx.com/DatFAQs/CMPro.php)
 
     clrmamepro (
         name "DATNAME"
@@ -8,12 +8,29 @@ WoD originally created all DATs in this format so they would be compatable with 
         version "VERSION"
         comment "COMMENT"
         author "The Wizard of DATz"
+        forcemerging
+        forcezipping
     )
 
     game (
         name "NAME"
+        romof "ROMPARENT"
+        cloneof "CLONEPARENT"
+        description "DESCRIPTION"
+        year YEAR
+        manufacturer "MANUFACTURER"
+        rom ( name "ROMNAME" merge "PARENTROM" size SIZE crc CRC md5 MD5 sha1 SHA1 )
+        disk ( name "DISKNAME" md5 MD5 sha1 SHA1 )
+        sampleof "SAMPLE PARENT"
+        sample 1.wav
+        sample2.wav
+    )
+    
+    resource (
+        name "NAME"
+        description "DESCRIPTION"
+        year YEAR
         rom ( name "ROMNAME" size SIZE crc CRC md5 MD5 sha1 SHA1 )
-        disk ( name "DISKNAME" sha1 SHA1 )
     )
 
 **Modern Format**
@@ -138,4 +155,3 @@ The above XML DAT is based directly on the official DTD, as mirrored below:
 				<!ATTLIST sample name CDATA #REQUIRED>
 			<!ELEMENT archive EMPTY>
 				<!ATTLIST archive name CDATA #REQUIRED>
-
