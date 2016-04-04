@@ -1,4 +1,6 @@
-**RomVault Format**
+This page contains information about the various DAT file formats that are available. Currently, the RomVault, Logiqx, and MAME Software List formats are supported for DAT import and RomVault and Logiqx only for output.
+
+## RomVault Format
 
 The RomVault DAT format is considered to be easy to manually edit and create because of its straightforward syntax. However, because it it proprietary, a custom parser has to be written for it. WoD originally created all DATs in this format so they would be universally compatible. All information below is sourced from [http://www.logiqx.com/DatFAQs/CMPro.php](http://www.logiqx.com/DatFAQs/CMPro.php)
 
@@ -33,7 +35,7 @@ The RomVault DAT format is considered to be easy to manually edit and create bec
         rom ( name "ROMNAME" size SIZE crc CRC md5 MD5 sha1 SHA1 )
     )
 
-**XML-derived Format**
+## Logiqx XML Format
 
 More recently, Logiqx created a new file format that uses XML instead of the proprietary RomVault format. This makes parsing it much easier since it can be read by any XML parser and requires a strict format to be followed. However, the structured format makes it difficult to add information to or create a DAT since each item has to be wrapped in the proper XML tags.
 
@@ -155,10 +157,10 @@ The above XML DAT is based directly on the official DTD, as mirrored below:
 			<!ELEMENT archive EMPTY>
 				<!ATTLIST archive name CDATA #REQUIRED>
 
-**MAME Software List Format**
+## MAME Software List XML Format
 
 Add information about the MAME SL format: XML-derived, not wholly compatible with Logiqx
 
-**RomCenter Format**
+## RomCenter Format
 
 Add information about the RomCenter format: INI-derived, uses special character for deliminating information on a line
