@@ -1,6 +1,6 @@
-**Old Format**
+**RomVault Format**
 
-WoD originally created all DATs in this format so they would be compatable with RomVault. RV has since been updated (I think), so it should no longer be needed. It is included in the code base as import and export for now. All information below is sourced from [http://www.logiqx.com/DatFAQs/CMPro.php](http://www.logiqx.com/DatFAQs/CMPro.php)
+The RomVault DAT format is considered to be easy to manually edit and create because of its straightforward syntax. However, because it it proprietary, a custom parser has to be written for it. WoD originally created all DATs in this format so they would be universally compatible. All information below is sourced from [http://www.logiqx.com/DatFAQs/CMPro.php](http://www.logiqx.com/DatFAQs/CMPro.php)
 
     clrmamepro (
         name "DATNAME"
@@ -33,13 +33,12 @@ WoD originally created all DATs in this format so they would be compatable with 
         rom ( name "ROMNAME" size SIZE crc CRC md5 MD5 sha1 SHA1 )
     )
 
-**Modern Format**
+**XML-derived Format**
+
+More recently, Logiqx created a new file format that uses XML instead of the proprietary RomVault format. This makes parsing it much easier since it can be read by any XML parser and requires a strict format to be followed. However, the structured format makes it difficult to add information to or create a DAT since each item has to be wrapped in the proper XML tags.
 
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE datafile PUBLIC "-//Logiqx//DTD ROM Management Datafile//EN" "http://www.logiqx.com/Dats/datafile.dtd">
-    
-	<?xml version="1.0" encoding="UTF-8"?>
-	<!DOCTYPE datafile PUBLIC "-//Logiqx//DTD ROM Management Datafile//EN" "http://www.logiqx.com/Dats/datafile.dtd">
 
 	<datafile build="" debug="no|yes">
 		<header>
@@ -56,7 +55,7 @@ WoD originally created all DATs in this format so they would be compatable with 
 			<clrmamepro header="" forcemerging="split|none|full" forcenodump="obsolete|required|ignore" forcepacking="zip|unzip" />
 			<romcenter plugin="" rommode="split|merged|unmerged" biosmode="split|merged|unmerged" samplemode="merged|unmerged" lockrommode="no|yes" lockbiosmode="no|yes" locksamplemode="no|yes" />
 		</header>
-		
+	
 		<game name="REQUIRED, MULTIPLE game ALLOWED" sourcefile="" isbios="no|yes" cloneof="" romof="" sampleof="" board="" rebuildto="">
 			<comment>MULTIPLE ALLOWED</comment>
 			<description>REQUIRED</description>
@@ -155,3 +154,11 @@ The above XML DAT is based directly on the official DTD, as mirrored below:
 				<!ATTLIST sample name CDATA #REQUIRED>
 			<!ELEMENT archive EMPTY>
 				<!ATTLIST archive name CDATA #REQUIRED>
+
+**MAME Software List Format**
+
+Add information about the MAME SL format: XML-derived, not wholly compatible with Logiqx
+
+**RomCenter Format**
+
+Add information about the RomCenter format: INI-derived, uses special character for deliminating information on a line
