@@ -4,12 +4,12 @@
 
 **INCORRECT**
 
-    for (int i = 0; i < 5; i++) {
+    for ($i = 0; $i < 5; $i++) {
         // code }
 
 **CORRECT**
 
-    for (int i = 0; i < 5; i++)
+    for ($i = 0; $i < 5; $i++)
     {
         // code
     }
