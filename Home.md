@@ -1,5 +1,11 @@
-# Wizard of DATz Redux
+Welcome to the Wiki for the Wizard of DATz Redux project! Here you will find information on the project, including its origins, how to set up your own copy, and various pieces of behind-the-scenes information.
 
-This is the Wiki for the Wizard of DATz Redux project. Please see the other pages for more details.
+# Table of Contents
+* Introduction
+* Setup a Local Copy
+* Development Information
+    * Coding Practices
+    * DAT File Formats
+    * Notes
 
-Currently, only a coding guide and notes section are available. Come back later for more as it is added.
+**Note:** This Wiki is subject to change as the project progresses. Please check back periodically for new or updated information.
