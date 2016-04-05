@@ -13,5 +13,6 @@ Welcome to the Wiki for the Wizard of DATz Redux project! Here you will find inf
         * [Logiqx XML Format](https://github.com/mnadareski/wizzardRedux/wiki/DAT-File-Formats#logiqx-xml-format)
         * [MAME Software List XML Format](https://github.com/mnadareski/wizzardRedux/wiki/DAT-File-Formats#mame-software-list-xml-format)
         * [RomCenter Format](https://github.com/mnadareski/wizzardRedux/wiki/DAT-File-Formats#romcenter-format)
+    * [Add a New Import Class](https://github.com/mnadareski/wizzardRedux/wiki/Add-a-New-Import-Class)
 
 **Note:** This Wiki is subject to change as the project progresses. Please check back periodically for new or updated information.
