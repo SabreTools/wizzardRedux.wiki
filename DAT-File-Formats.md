@@ -1,4 +1,4 @@
-This page contains information about the various DAT file formats that are available. Currently, the ClrMamePro, Logiqx, and MAME Software List formats are supported for DAT import and ClrMamePro and Logiqx only for output.
+This page contains information about the various DAT file formats that are available. Currently, the ClrMamePro, Logiqx, MAME Software List, and RomCenter formats are supported for DAT import and ClrMamePro, Logiqx, RomCenter, and SabreDAT for output.
 
 ## ClrMamePro Format
 
@@ -164,3 +164,113 @@ Add information about the MAME SL format: XML-derived, not wholly compatible wit
 ## RomCenter Format
 
 Add information about the RomCenter format: INI-derived, uses special character for deliminating information on a line
+
+## SabreDAT Format
+
+This format was created by Matt Nadareski (darksabre76) due to perceived inefficiencies in existing formats. It is XML-based, not unlike Logiqx and takes many cues from it. The major difference is that it is file and folder oriented, not game and rom. This means a much more elaborate structure can be defined, similar to how RomVault creates DAT files in a SuperDAT-style format. Below is the XML schema associated with this format:
+
+	<?xml version="1.0"?>
+	<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+	<!-- Define root DataFile element -->
+	<xs:element name="datafile">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="header" minOccurs="1" maxOccurs="1"/>
+				<xs:element ref="data" minOccurs="1" maxOccurs="1"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Define the header element and subelements -->
+	<xs:element name="header">
+		<xs:complexType>
+			<xs:choice maxOccurs="unbounded">
+				<xs:element ref="name" minOccurs="1" maxOccurs="1"/>
+				<xs:element ref="description" minOccurs="1" maxOccurs="1"/>
+				<xs:element ref="version" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="date" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="author" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="category" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="comment" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="flags" minOccurs="0" maxOccurs="1"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="name" type="xs:string"/>
+	<xs:element name="description" type="xs:string"/>
+	<xs:element name="version" type="xs:string"/>
+	<xs:element name="date" type="xs:string"/>
+	<xs:element name="author">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute name="email" type="xs:string"/>
+					<xs:attribute name="homepage" type="xs:string"/>
+					<xs:attribute name="url" type="xs:string"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="category" type="xs:string"/>
+	<xs:element name="comment" type="xs:string"/>
+	<xs:element name="flags">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="flag" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<!-- Examples: forcemerging, forcepacking, forcenodump, header, nodump, offset... -->
+	<xs:element name="flag">
+		<xs:complexType>
+			<xs:attribute name="name" type="xs:string" use="required"/>
+			<xs:attribute name="value" type="xs:string"  use="required"/>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Define the data element and subelements -->
+	<xs:element name="data">
+		<xs:complexType mixed="true">
+			<xs:choice maxOccurs="unbounded">
+				<xs:element ref="directory" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="file" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="file">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="flags" minOccurs="0" maxOccurs="1"/>
+			</xs:sequence>
+			
+			<xs:attribute name="type" type="xs:string"/>
+			<xs:attribute name="name" type="xs:string" use="required"/>
+			<xs:attribute name="size" type="xs:integer"/>
+			<xs:attribute name="crc" type="xs:string"/>
+			<xs:attribute name="md5" type="xs:string"/>
+			<xs:attribute name="sha1" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="directory">
+		<xs:complexType mixed="true">
+			<xs:sequence>
+				<xs:element ref="flags" minOccurs="0" maxOccurs="1"/>
+				<xs:choice maxOccurs="unbounded">
+					<xs:element ref="file" minOccurs="0" maxOccurs="unbounded"/>
+					<xs:element ref="directory" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:choice>
+			</xs:sequence>
+		
+			<xs:attribute name="name" type="xs:string" use="required"/>
+			<xs:attribute name="description" type="xs:string"/>
+			<xs:attribute name="type" type="xs:string"/>
+			<xs:attribute name="manufacturer" type="xs:integer"/>
+			<xs:attribute name="system" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+
+	</xs:schema>
