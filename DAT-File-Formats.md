@@ -10,8 +10,8 @@ The ClrMamePro DAT format is considered to be easy to manually edit and create b
         version "VERSION"
         comment "COMMENT"
         author "The Wizard of DATz"
-        forcemerging
-        forcezipping
+        forcemerging none|split|full
+        forcezipping yes|no
     )
 
     game (
