@@ -9,11 +9,15 @@ Welcome to the Wiki for the Wizard of DATz Redux project! Here you will find inf
 * Development Information
     * [Coding Practices](https://github.com/SabreTools/wizzardRedux/wiki/Coding-Practices)
     * [DAT File Formats](https://github.com/SabreTools/wizzardRedux/wiki/DAT-File-Formats)
-        * [RomVault Format](https://github.com/SabreTools/wizzardRedux/wiki/DAT-File-Formats#romvault-format)
+        * [AttractMode Format](https://github.com/SabreTools/wizzardRedux/wiki/DAT-File-Formats#attractmode-format)
+        * [ClrMamePro Format](https://github.com/SabreTools/wizzardRedux/wiki/DAT-File-Formats#clrmamepro-format)
         * [Logiqx XML Format](https://github.com/SabreTools/wizzardRedux/wiki/DAT-File-Formats#logiqx-xml-format)
         * [MAME Software List XML Format](https://github.com/SabreTools/wizzardRedux/wiki/DAT-File-Formats#mame-software-list-xml-format)
+        * [OfflineList XML Format](https://github.com/SabreTools/wizzardRedux/wiki/DAT-File-Formats#offlinelist-xml-format)
         * [RomCenter Format](https://github.com/SabreTools/wizzardRedux/wiki/DAT-File-Formats#romcenter-format)
         * [SabreDAT Format](https://github.com/SabreTools/wizzardRedux/wiki/DAT-File-Formats#sabredat-format)
+        * [SFV Hashing Formats](https://github.com/SabreTools/wizzardRedux/wiki/DAT-File-Formats#sfv-hashing-formats)
+        * [Standardized CSV and TSV Formats](https://github.com/SabreTools/wizzardRedux/wiki/DAT-File-Formats#standardized-csv-and-tsv-formats)
     * [Add a New Import Class](https://github.com/SabreTools/wizzardRedux/wiki/Add-a-New-Import-Class)
 
 **Note:** This Wiki is subject to change as the project progresses. Please check back periodically for new or updated information.
