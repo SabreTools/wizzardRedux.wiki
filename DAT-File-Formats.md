@@ -1,4 +1,4 @@
-This page contains information about the various DAT file formats that are available. Currently, the ClrMamePro, Logiqx, MAME Software List, and RomCenter formats are supported for DAT import and ClrMamePro, Logiqx, RomCenter, and SabreDAT for output.
+This page contains information about the various DAT file formats that are available. Currently, the AttractMode, ClrMamePro, Logiqx, MAME Software List, OfflineList, RomCenter, SabreDAT, SFV (and related), and Standarized CSV/TSV formats are fully supported in SabreTools.
 
 ## AttractMode Format
 
