@@ -1,5 +1,13 @@
 This page contains information about the various DAT file formats that are available. Currently, the ClrMamePro, Logiqx, MAME Software List, and RomCenter formats are supported for DAT import and ClrMamePro, Logiqx, RomCenter, and SabreDAT for output.
 
+## AttractMode Format
+
+[AttractMode](http://attractmode.org/) is an emulator frontend that allows an end user to set up multiple emulators for easy access. For some reason, AttractMode has its own DAT format that is CSV-derived, with fields that strongly mirror MAME listxml. Here is the current list of fields in the order that they are parsed:
+
+game name, game description, emulator name / filename, cloneof, year, manufacturer, category, players, rotation, control, status, displaycount, displaytype, alt romname, alt title, extra, buttons
+
+All of these are the column names that should be the first line of the DAT, with the exception of "emulator name / filename" where EITHER "emulator name" or "filename" will be recognized, but not both.
+
 ## ClrMamePro Format
 
 The ClrMamePro DAT format is considered to be easy to manually edit and create because of its straightforward syntax. However, because it it proprietary, a custom parser has to be written for it. WoD originally created all DATs in this format so they would be universally compatible. All information below is sourced from [http://www.logiqx.com/DatFAQs/CMPro.php](http://www.logiqx.com/DatFAQs/CMPro.php)
@@ -161,6 +169,10 @@ The above XML DAT is based directly on the official DTD, as mirrored below:
 
 Add information about the MAME SL format: XML-derived, not wholly compatible with Logiqx
 
+## OfflineList XML Format
+
+Add information about the OfflineList format: XML-derived and nowhere near compatible with Logiqx
+
 ## RomCenter Format
 
 Add information about the RomCenter format: INI-derived, uses special character for deliminating information on a line
@@ -274,3 +286,31 @@ This format was created by Matt Nadareski (darksabre76) due to perceived ineffic
 	</xs:element>
 
 	</xs:schema>
+	
+## SFV Hashing Formats
+
+SFV files are commonly used with scene releases and include the name of the file and a simple CRC hash to compare against. Since SFV files were introduced, there have been other variants for higher-order hashes, such as MD5, SHA-1, SHA-256, SHA-384, and SHA-512. These provide a better, more secure hash to compare against, but generally does not take into account size.
+
+These simple hashing files have an extension mirroring the hash that is being used inside, with the exception of SFV which uses CRC32. This means that an MD5 hash file would have the extension .md5, and so forth.
+
+Below is a sample of an SFV file format:
+
+	file.part1 0123ABCD
+	file.part2 0123ABCD
+	file.part3 0123ABCD
+	
+Below is a sample of an MD5 (and other higher order hashes):
+
+	d41d8cd98f00b204e9800998ecf8427e file.part1
+	d41d8cd98f00b204e9800998ecf8427e file.part2
+	d41d8cd98f00b204e9800998ecf8427e file.part3
+
+## Standardized CSV and TSV Formats
+
+Comma-Separated Value (CSV) and Tab-Separated Value (TSV) files are typically used in generic data storage for numerous fields. Storing DAT data is one of the least common uses, but there is a "standardized" format that is used to convert rom data to a usable DAT. The only difference between how the data is stored in a CSV compared to a TSV is that, true to their names, commas are used to deliminate columns in a CSV while tabs are used to deliminate in a TSV. Below is a list of recognized columns in the most common order:
+
+file / filename / file name, internal-name, description / dat description, game name / game / machine, game description, type, rom / romname / rom name / name, disk / diskname / disk name, size, crc / crc hash, md5 / md5 hash, sha1 / sha-1 / sha1 hash / sha-1 hash, sha256 / sha-256 / sha256 hash / sha-256 hash, sha384 / sha-384 / sha384 hash / sha-384 hash, sha512 / sha-512 / sha512 hash / sha-512 hash, nodump / no dump / status / item status
+
+Any columns that have a '/' in the name mean that these are alternate titles for that column, so only one version is required. Please note that almost any reasonable selection of columns from those below in any order will be detected by SabreTools, but in general, the order that is shown is the one that is most standard.
+
+It is also strongly recommended that this is only used as an input format, since there are no known managers outside of SabreTools that can use this format natively.
