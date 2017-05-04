@@ -18,6 +18,5 @@ Welcome to the Wiki for the Wizard of DATz Redux project! Here you will find inf
         * [SabreDAT Format](https://github.com/SabreTools/wizzardRedux/wiki/DAT-File-Formats#sabredat-format)
         * [SFV Hashing Formats](https://github.com/SabreTools/wizzardRedux/wiki/DAT-File-Formats#sfv-hashing-formats)
         * [Standardized CSV and TSV Formats](https://github.com/SabreTools/wizzardRedux/wiki/DAT-File-Formats#standardized-csv-and-tsv-formats)
-    * [Add a New Import Class](https://github.com/SabreTools/wizzardRedux/wiki/Add-a-New-Import-Class)
 
 **Note:** This Wiki is subject to change as the project progresses. Please check back periodically for new or updated information.

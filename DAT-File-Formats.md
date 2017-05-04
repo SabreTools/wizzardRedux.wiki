@@ -1,3 +1,5 @@
+# DAT File Formats
+
 This page contains information about the various DAT file formats that are available. Currently, the AttractMode, ClrMamePro, Logiqx, MAME Software List, OfflineList, RomCenter, SabreDAT, SFV (and related), and Standarized CSV/TSV formats are fully supported in SabreTools.
 
 ## AttractMode Format
@@ -179,7 +181,7 @@ Add information about the RomCenter format: INI-derived, uses special character 
 
 ## SabreDAT Format
 
-This format was created by Matt Nadareski (darksabre76) due to perceived inefficiencies in existing formats. It is XML-based, not unlike Logiqx and takes many cues from it. The major difference is that it is file and folder oriented, not game and rom. This means a much more elaborate structure can be defined, similar to how RomVault creates DAT files in a SuperDAT-style format. Below is the XML schema associated with this format:
+This format was created due to perceived inefficiencies in existing formats though it is currently only supported by SabreTools. It is XML-based, not unlike Logiqx and takes many cues from it. The major difference is that it is file and folder oriented, not game and rom. This means a much more elaborate structure can be defined, similar to how RomVault creates DAT files in a SuperDAT-style format. Below is the XML schema associated with this format:
 
 	<?xml version="1.0"?>
 	<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
@@ -309,7 +311,7 @@ Below is a sample of an MD5 (and other higher order hashes):
 
 Comma-Separated Value (CSV) and Tab-Separated Value (TSV) files are typically used in generic data storage for numerous fields. Storing DAT data is one of the least common uses, but there is a "standardized" format that is used to convert rom data to a usable DAT. The only difference between how the data is stored in a CSV compared to a TSV is that, true to their names, commas are used to deliminate columns in a CSV while tabs are used to deliminate in a TSV. Below is a list of recognized columns in the most common order:
 
-file / filename / file name, internal-name, description / dat description, game name / game / machine, game description, type, rom / romname / rom name / name, disk / diskname / disk name, size, crc / crc hash, md5 / md5 hash, sha1 / sha-1 / sha1 hash / sha-1 hash, sha256 / sha-256 / sha256 hash / sha-256 hash, sha384 / sha-384 / sha384 hash / sha-384 hash, sha512 / sha-512 / sha512 hash / sha-512 hash, nodump / no dump / status / item status
+	file / filename / file name, internal-name, description / dat description, game name / game / machine, game description, type, rom / romname / rom name / name, disk / diskname / disk name, size, crc / crc hash, md5 / md5 hash, sha1 / sha-1 / sha1 hash / sha-1 hash, sha256 / sha-256 / sha256 hash / sha-256 hash, sha384 / sha-384 / sha384 hash / sha-384 hash, sha512 / sha-512 / sha512 hash / sha-512 hash, nodump / no dump / status / item status
 
 Any columns that have a '/' in the name mean that these are alternate titles for that column, so only one version is required. Please note that almost any reasonable selection of columns from those below in any order will be detected by SabreTools, but in general, the order that is shown is the one that is most standard.
 
