@@ -1,25 +1,72 @@
+# Introduction
+
+Hello and welcome to the latest release of **SabreTools**! We are happy that you
+chose to use our software for your DAT management needs. But what exactly is
+**SabreTools**? How did it get started? Why is it named so weirdly? Why should we
+care? Well, the first two can be answered, though the last one is up to you.
+
 ## History of the Project
 
-*Note: This is written an maintained by the project lead, so it's definitely not written professionally. Please excuse any use of first-person and seeming in-jokes. Be assured that it's all in good fun.*
+SabreTools has its roots in an internal tool developed by *RomShepherd* member
+**The Wizard of DATz (WoD)**. The aim of the PHP-based program was to collate data
+from multiple sources and create new DAT files for custom sources as well as
+DAT files that have duplicate data removed, called merged DATs. **WoD** maintained
+this software and used it to create near-monthly releases for quite a while.
 
-This project (which was officially nameless) was started by RomShepherd member **Wizard of DATz (WoD)** as a way to create custom DATs from various websites that contained old games and programs that could not be found in more official sources. Over time, this collection of custom DATs grew. At some point, WoD started to create _merged_ DATs which presented all of the found games and programs from any given system in a single DAT, but with duplicates removed so that the set took up the least amount of space possible.
+Around the middle-end of 2016, **WoD** announced that they would be taking a break
+from the process of creating and releasing new files. A couple of months went
+by with no information. Finally, **WoD** finally told the community that they would
+no longer be able to maintain either the project or the software involved,
+releasing the source code of the internal project in the process. During that
+time, *RomShepherd* member **darksabre76** picked it up to see how the program worked.
 
-**WoD** continued to work on the project by themselves adding more and more custom DATs as well as continually providing the custom and merged DATs to the community. In late 2014, I was introduced to the merged sets and converted over to using them almost exclusively. My involvement in the project was from the side of the hobbyist collector and didn't extend any further, especially since no information about the project itself was released up to that point.
+After updating the code to the newest version of PHP and trying to figure out
+what each page did, he announced that it was going to be easier to do a complete
+rewrite while maintaining functionality. He was given a lot of support and got
+started with the aim to keep the code completely open source so that anyone can
+help. It took a lot of work and help from fellow user **emuLOAD**, but the code
+finally started to shape up in the form of *WoD Redux*.
 
-Fast forward to the beginning of February 2016 when **WoD** hadn't released custom or merged sets for a couple of months. The community was wondering if the project had been put on hold or canceled. **WoD** eventually broke the silence, informing the community that they were not going to be able to continue the project because of a lack of time. With the announcement, they released the source code to the project they had been maintaining.
+DAT import and export was working on a basic level after a couple of weeks.
+Numerous other features and pages were added over the next month, progressing
+toward more a more mature codebase. DAT parsing ended up being the main barrier
+during that time, leading to many frustrations. *RomVault* was used as the basis
+for DAT parsing quality, leading to a mock rivalry and **darksabre76** dubbing it
+"project nemesis" of *WoD Redux*. These have long since been cleared up but the
+rivalry still stands. This original project can be found at
+[https://github.com/SabreTools/wizzardRedux](https://github.com/SabreTools/wizzardRedux).
 
-I happened to be one of the members who downloaded the source code and began to poke around in it. With help from the community (especially code contributor **emuLOAD**), I was able to get **WoD's** code running again. A few attempts to fix up the code were made, but in the end, it was decided that the project (with some exceptions) had to be rebuilt from the ground up. The new project would follow the same ideology as the old one, except it would be focused on open code and creating a tool for the community to use, not just one person. Thus, the current project was born.
+Around the end of March 2016, a relatively new user to the site, now known as
+**@tractivo**, sent **darksabre76** a message and asked if a desktop port of some of the
+core features was possible. It was difficult for most people to run the PHP code
+locally, so it made sense to port some core features. With the aim for people to
+use the web version primarily, a sister project called *wizzardDesktop*, was born.
+A few days later, with rigorous testing by **@tractivo**, version 0.0.0.1a was put
+out as the first official release. Pretty soon, this got even more support than
+the web version and soon became the main focus. For a while, code parity between
+the two versions was attempted. It became quickly apparent that the desktop
+version was going to be the better option due to the higher accessiblity and
+willingness to be tested. This project is currently hosted at
+[https://github.com/SabreTools/SabreTools](https://github.com/SabreTools/SabreTools).
 
-## Current Development
+Development accelerated, soon leaving the PHP version in the dust. Once the
+basics were implemented, more features were requested, including better merging
+and DAT management. Spurred on by an increasing number of community members,
+*DATabase* accrued a lot of features and helper programs. The accuracy of the
+program also increased, soon matching or surpassing existing options in
+functionality. At some point during this development, some of the smaller tools
+got wrapped into *DATabase*, slowly getting further from just a desktop port.
 
-Since mid-February 2016, this project has been trying to recreate the functionality of **WoD's** internal tool as well as adding new features that seem like they would make it easier to use or provide a better user experience. Development progressed quickly with support from the community and direct code support and contributions by **emuLOAD**. Within days, the project was able to import and export data on a very rudimentary level.
-
-Numerous other features and pages were added over the next month as the tool slowly progressed toward being a mature product. It was at this point in time that *RomVault* officially became the project nemesis because of how strictly it adhered to the standards for both *RomVault* and *Logiqx* DATs. (Editor note: This is a joke. *RomVault* is a good program that happens to be more strict, leading to more bug reports coming from *RomVault* with the generated DATs than anywhere else.) Some features were requested and mostly implemented during this time as well a lot of which were discussed in-depth with **emuLOAD**.
-
-Midway through March 2016, user **@tractivo** (formerly **nombre002**) put forth the idea to get some of the features from the project in a more user-friendly format. Thus, the sister project [*SabreTools*](https://github.com/SabreTools/SabreTools) (formerly *wizzardDesktop* and *DATabase*) was brought into being. Version 0.0.0.1a was the first official release of the project after a few days of work. About a month later, the application had matured to the point of being on par (if not better than) the project in DAT generation and import due to **@tractivo's** near-constant testing efforts.
+With these changes, some external prodding, and a little bit of ego, **darksabre76**
+decided to rechristen the set of programs to *SabreTools*. This freed the program
+from being just about DAT management and allowed it to be more of a Swiss Army
+Knife of DAT tools. Development has been on and off since then, and is still
+constantly evolving to the day of this writing. In the mean time, most of the
+DAT management features were stripped from the original web application due to
+the inability to keep them updated to any large degree.
 
 ## Future Development
 
-There is still a lot of work to do with both the web and desktop applications. The web application still has to catch up to the desktop in terms of speed and some conversion features as well as improve and add the online checking functionality. The desktop application should have more features ported from the web version eventually, as well as hopefully continue the development of the (at the time of writing) experimental GUI bundled with the releases.
+There is still a lot of work to do with both the web and desktop applications. The web application has to go though some refocusing as well as improve and add the online checking functionality. The desktop application will continue developing new features that will be used by numerous collectors and projects.
 
 Both the web and desktop projects are always looking for programmers of any skill level to contribute. If you want to contribute but don't want to (or know how to) program, suggestions are always welcome. Thank **you** for taking the time to read about the project and I hope you enjoy!
