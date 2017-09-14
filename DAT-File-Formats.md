@@ -1,6 +1,6 @@
 # DAT File Formats
 
-This page contains information about the various DAT file formats that are available. Currently, the AttractMode, ClrMamePro, Logiqx, MAME Software List, OfflineList, RomCenter, SabreDAT, SFV (and related), and Standarized CSV/TSV formats are fully supported in SabreTools.
+This page contains information about the various DAT file formats that are available. Currently, the AttractMode, ClrMamePro, Logiqx, MAME Listroms, MAME Software List, OfflineList, RomCenter, SabreDAT, SFV (and related), and Standarized CSV/TSV formats are fully supported in SabreTools.
 
 ## AttractMode Format
 
@@ -12,7 +12,7 @@ All of these are the column names that should be the first line of the DAT, with
 
 ## ClrMamePro Format
 
-The ClrMamePro DAT format is considered to be easy to manually edit and create because of its straightforward syntax. However, because it is proprietary, a custom parser has to be written for it. WoD originally created all DATs in this format so they would be universally compatible. All information below is sourced from [http://www.logiqx.com/DatFAQs/CMPro.php](http://www.logiqx.com/DatFAQs/CMPro.php)
+The [https://mamedev.emulab.it/clrmamepro/](ClrMamePro) DAT format is considered to be easy to manually edit and create because of its straightforward syntax. However, because it is proprietary, a custom parser has to be written for it. All information below is sourced from [http://www.logiqx.com/DatFAQs/CMPro.php](http://www.logiqx.com/DatFAQs/CMPro.php)
 
     clrmamepro (
         name "DATNAME"
@@ -47,7 +47,7 @@ The ClrMamePro DAT format is considered to be easy to manually edit and create b
 
 ## Logiqx XML Format
 
-More recently, Logiqx created a new file format that uses XML instead of the proprietary ClrMamePro format. This makes parsing it much easier since it can be read by any XML parser and requires a strict format to be followed. However, the structured format makes it difficult to add information to or create a DAT since each item has to be wrapped in the proper XML tags.
+Originally based on work by Logiqx, this file format that uses XML instead of the proprietary ClrMamePro format. This makes parsing it much easier since it can be read by any XML parser and requires a strict format to be followed. However, this same structure makes it difficult to add information to or create by hand since each item has to be wrapped in the proper XML tags.
 
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE datafile PUBLIC "-//Logiqx//DTD ROM Management Datafile//EN" "http://www.logiqx.com/Dats/datafile.dtd">
@@ -166,6 +166,9 @@ The above XML DAT is based directly on the official DTD, as mirrored below:
 				<!ATTLIST sample name CDATA #REQUIRED>
 			<!ELEMENT archive EMPTY>
 				<!ATTLIST archive name CDATA #REQUIRED>
+## MAME Listroms Format
+
+Add information about the MAME Listroms format: human-readable and only includes CRC and SHA-1
 
 ## MAME Software List XML Format
 
@@ -177,11 +180,47 @@ Add information about the OfflineList format: XML-derived and nowhere near compa
 
 ## RomCenter Format
 
-Add information about the RomCenter format: INI-derived, uses special character for deliminating information on a line
+The [http://www.romcenter.com/](RomCenter) DAT format is not like most of the others since it is derived from standard INI files, but has a strict set of sections and possible name/value pairs. Similar to the ClrMamePro format above, it is meant to be easily created and edited manually but is more easily parsed (in theory) due to the standardized INI format that it follows. The only caveat is that individual file information lines use a special deliminating character (¬) that makes manual editing tricky unless you have that to hand. 
+
+The four different sections have similar usage to what can be found in all other DAT formats, with a special exception being DAT/plugin, which is unique to RomCenter. The CREDITS, DAT, and EMULATOR sections comprise of the header, which also includes the DAT/split and DAT/merge fields, which are the equivalent to `forcemerging split` and `forcemerging merge` in the other formats and are thus mutually exclusive.
+
+Each individual game in the GAMES section are patterned off of the following format:
+
+	¬parent name¬parent description¬game name¬game description¬rom name¬rom crc¬rom size¬romof name¬merge name¬
+
+Every part matches to something else that would be found in the other standardized formats. Note the usage of the special character to deliminate. Also note that every line has to contain a reference to the parent set name, so be careful when editing by hand. See below for a complete example of a sample DAT in this format. All information below is sourced from [http://www.logiqx.com/DatFAQs/RomCenter.php](http://www.logiqx.com/DatFAQs/RomCenter.php).
+
+	[CREDITS]
+	author=AUTHOR
+	version=VERSION
+	comment=COMMENT
+	email=EMAIL (only in 2.50)
+	homepage=HOMEPAGE (only in 2.50)
+	url=URL (only in 2.50)
+	date=DATE (only in 2.50)
+	
+	[DAT]
+	version=1.92|2.00|2.50
+	plugin=|arcade.dll
+	split=0|1
+	merge=0|1
+	
+	[EMULATOR]
+	refname=DATNAME
+	version=DESCRIPTION
+	
+	[GAMES]
+	¬invaders¬Space Invaders¬sisv¬Space Invaders (SV Version)¬sv0h.bin¬86bb8cb6¬1024¬invaders¬¬
+	¬invaders¬Space Invaders¬sisv¬Space Invaders (SV Version)¬sv02.bin¬0e159534¬1024¬invaders¬¬
+	¬invaders¬Space Invaders¬sisv¬Space Invaders (SV Version)¬invaders.g¬6bfaca4a¬2048¬invaders¬invaders.g¬
+	¬invaders¬Space Invaders¬sisv¬Space Invaders (SV Version)¬invaders.f¬0ccead96¬2048¬invaders¬invaders.f¬
+	¬invaders¬Space Invaders¬sisv¬Space Invaders (SV Version)¬tv04.m1¬cd2c67f6¬2048¬invaders¬¬
+
+Note for posterity: It [http://www.romcenter.com/romcenter.xsd](appears) as though there is an updated variant of the RomCenter DAT format that is more like a blend between Logiqx XML and the MAME Listxml formats. Investigate this later.
 
 ## SabreDAT Format
 
-This format was created due to perceived inefficiencies in existing formats though it is currently only supported by SabreTools. It is XML-based, not unlike Logiqx and takes many cues from it. The major difference is that it is file and folder oriented, not game and rom. This means a much more elaborate structure can be defined, similar to how RomVault creates DAT files in a SuperDAT-style format. Below is the XML schema associated with this format:
+This format was created due to perceived inefficiencies in existing formats though it is currently only supported by SabreTools. It is XML-based, not unlike Logiqx and takes many cues from it. The major difference is that it is file and folder oriented, not game and rom. This means a much more elaborate structure can be defined, similar to how RomVault creates DAT files in a SuperDAT-style format. It also allows for later flexibility in compatibility with other formats via the included **flags** list. Below is the XML schema associated with this format:
 
 	<?xml version="1.0"?>
 	<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
@@ -266,6 +305,9 @@ This format was created due to perceived inefficiencies in existing formats thou
 			<xs:attribute name="crc" type="xs:string"/>
 			<xs:attribute name="md5" type="xs:string"/>
 			<xs:attribute name="sha1" type="xs:string"/>
+			<xs:attribute name="sha256" type="xs:string"/>
+			<xs:attribute name="sha384" type="xs:string"/>
+			<xs:attribute name="sha512" type="xs:string"/>
 		</xs:complexType>
 	</xs:element>
 
