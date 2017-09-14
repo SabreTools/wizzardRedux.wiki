@@ -12,14 +12,14 @@ All of these are the column names that should be the first line of the DAT, with
 
 ## ClrMamePro Format
 
-The ClrMamePro DAT format is considered to be easy to manually edit and create because of its straightforward syntax. However, because it it proprietary, a custom parser has to be written for it. WoD originally created all DATs in this format so they would be universally compatible. All information below is sourced from [http://www.logiqx.com/DatFAQs/CMPro.php](http://www.logiqx.com/DatFAQs/CMPro.php)
+The ClrMamePro DAT format is considered to be easy to manually edit and create because of its straightforward syntax. However, because it is proprietary, a custom parser has to be written for it. WoD originally created all DATs in this format so they would be universally compatible. All information below is sourced from [http://www.logiqx.com/DatFAQs/CMPro.php](http://www.logiqx.com/DatFAQs/CMPro.php)
 
     clrmamepro (
         name "DATNAME"
         description "DESCRIPTION"
         version "VERSION"
         comment "COMMENT"
-        author "The Wizard of DATz"
+        author "AUTHOR"
         forcemerging none|split|full
         forcezipping yes|no
     )
