@@ -232,8 +232,6 @@ Every part matches to something else that would be found in the other standardiz
 	¬invaders¬Space Invaders¬sisv¬Space Invaders (SV Version)¬invaders.f¬0ccead96¬2048¬invaders¬invaders.f¬
 	¬invaders¬Space Invaders¬sisv¬Space Invaders (SV Version)¬tv04.m1¬cd2c67f6¬2048¬invaders¬¬
 
-Note for posterity: It [http://www.romcenter.com/romcenter.xsd](appears) as though there is an updated variant of the RomCenter DAT format that is more like a blend between Logiqx XML and the MAME Listxml formats. Investigate this later.
-
 ## SabreDAT Format
 
 This format was created due to perceived inefficiencies in existing formats though it is currently only supported by SabreTools. It is XML-based, not unlike Logiqx and takes many cues from it. The major difference is that it is file and folder oriented, not game and rom. This means a much more elaborate structure can be defined, similar to how RomVault creates DAT files in a SuperDAT-style format. It also allows for later flexibility in compatibility with other formats via the included **flags** list. Below is the XML schema associated with this format:
