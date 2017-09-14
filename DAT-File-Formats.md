@@ -6,13 +6,13 @@ This page contains information about the various DAT file formats that are avail
 
 [AttractMode](http://attractmode.org/) is an emulator frontend that allows an end user to set up multiple emulators for easy access. For some reason, AttractMode has its own DAT format that is CSV-derived, with fields that strongly mirror MAME listxml. Here is the current list of fields in the order that they are parsed:
 
-game name, game description, emulator name / filename, cloneof, year, manufacturer, category, players, rotation, control, status, displaycount, displaytype, alt romname, alt title, extra, buttons
+	game name, game description, emulator name / filename, cloneof, year, manufacturer, category, players, rotation, control, status, displaycount, displaytype, alt romname, alt title, extra, buttons
 
 All of these are the column names that should be the first line of the DAT, with the exception of "emulator name / filename" where EITHER "emulator name" or "filename" will be recognized, but not both.
 
 ## ClrMamePro Format
 
-The [https://mamedev.emulab.it/clrmamepro/](ClrMamePro) DAT format is considered to be easy to manually edit and create because of its straightforward syntax. However, because it is proprietary, a custom parser has to be written for it. All information below is sourced from [http://www.logiqx.com/DatFAQs/CMPro.php](http://www.logiqx.com/DatFAQs/CMPro.php)
+The [ClrMamePro](https://mamedev.emulab.it/clrmamepro/) DAT format is considered to be easy to manually edit and create because of its straightforward syntax. However, because it is proprietary, a custom parser has to be written for it. All information below is sourced from [http://www.logiqx.com/DatFAQs/CMPro.php](http://www.logiqx.com/DatFAQs/CMPro.php)
 
     clrmamepro (
         name "DATNAME"
@@ -47,7 +47,7 @@ The [https://mamedev.emulab.it/clrmamepro/](ClrMamePro) DAT format is considered
 
 ## Logiqx XML Format
 
-Originally based on work by Logiqx, this file format that uses XML instead of the proprietary ClrMamePro format. This makes parsing it much easier since it can be read by any XML parser and requires a strict format to be followed. However, this same structure makes it difficult to add information to or create by hand since each item has to be wrapped in the proper XML tags. Also note that the newer versions of the RomCenter DAT format use this as a basis and can be used interchangeably.
+Originally based on work by [Logiqx](http://www.logiqx.com/), this file format that uses XML instead of the proprietary ClrMamePro format. This makes parsing it much easier since it can be read by any XML parser and requires a strict format to be followed. However, this same structure makes it difficult to add information to or create by hand since each item has to be wrapped in the proper XML tags. Also note that the newer versions of the RomCenter DAT format use this as a basis and can be used interchangeably.
 
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE datafile PUBLIC "-//Logiqx//DTD ROM Management Datafile//EN" "http://www.logiqx.com/Dats/datafile.dtd">
@@ -166,9 +166,10 @@ The above XML DAT is based directly on the official DTD, as mirrored below:
 				<!ATTLIST sample name CDATA #REQUIRED>
 			<!ELEMENT archive EMPTY>
 				<!ATTLIST archive name CDATA #REQUIRED>
+
 ## MAME Listroms Format
 
-In more recent builds of [http://mamedev.org/](MAME), it is possible to run the command `mame.exe -listroms` and have it output a human-readable format that shows what files are needed for a given game. This tends to be the only way that this type of file is generated and for good reason: it is probably the worst type of file to parse for a program even though it is well-structured. The only things included in this are the file names, their CRC and SHA-1 (if available) followed by some basic text for bad and missing dumps. For the sake of being complete, here is an example of a properly created MAME Listroms file. Note the complete absence of a header.
+In more recent builds of [MAME](http://mamedev.org/), it is possible to run the command `mame.exe -listroms` and have it output a human-readable format that shows what files are needed for a given game. This tends to be the only way that this type of file is generated and for good reason: it is probably the worst type of file to parse for a program even though it is well-structured. The only things included in this are the file names, their CRC and SHA-1 (if available) followed by some basic text for bad and missing dumps. For the sake of being complete, here is an example of a properly created MAME Listroms file. Note the complete absence of a header.
 
 	ROMs required for driver "GAMEWITHROMS".
 	Name                                   Size Checksum
@@ -188,7 +189,7 @@ One final note: As far as I am aware, SabreTools is the only program that can re
 
 ## MAME List XML Format
 
-Due to the need to document an exceedingly high number of different pieces of data, [http://mamedev.org/](MAME) uses their own version of an XML DAT format to store their information. Nearly every version supports outputting this by running `mame.exe -listxml` or by looking at the software list DATs included in the **hash** folder. There are some parts that are similar and compatible with the Logiqx XML format, but overall, they should not be considered 100% interchangeable. 
+Due to the need to document an exceedingly high number of different pieces of data, [MAME](http://mamedev.org/) uses their own version of an XML DAT format to store their information. Nearly every version supports outputting this by running `mame.exe -listxml` or by looking at the software list DATs included in the **hash** folder. There are some parts that are similar and compatible with the Logiqx XML format, but overall, they should not be considered 100% interchangeable. 
 
 	<!-- DTD normally goes here, see next section for more details -->
 	<mame build="0.189 (mame0189)" debug="no" mameconfig="10">
@@ -504,11 +505,105 @@ The absolutely incredible number of options that any given item can have shows j
 
 ## OfflineList XML Format
 
-Add information about the OfflineList format: XML-derived and nowhere near compatible with Logiqx
+Yet another XML-based format was used by the mostly-defunct file manager [OfflineList](http://offlinelist.free.fr/) and is wholly incompatible with other XML formats. This format is unique in a few ways that make it more desirable for frontends and scene releases: it includes information about screenshots, release info, emulation info, and allows for multiple file extensions. A major downside is that it only relies on the CRC hash for included files which makes it more prone to incorrect matches. At the time of this writing, I have been unable to find a proper DTD or XSD for the format, but the following example should suffice for now.
+
+	<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+	<dat xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="datas.xsd">
+		<configuration>
+			<datName>DATNAME</datName>
+			<datVersion>VERSION</datVersion>
+			<system>CONSOLE</system>
+			<screenshotsWidth>1024</screenshotsWidth>
+			<screenshotsHeight>768</screenshotsHeight>
+			<infos>
+				<title visible="false" inNamingOption="true" default="false"/>
+				<location visible="true" inNamingOption="true" default="true"/>
+				<publisher visible="true" inNamingOption="true" default="true"/>
+				<sourceRom visible="true" inNamingOption="true" default="true"/>
+				<saveType visible="true" inNamingOption="true" default="true"/>
+				<romSize visible="true" inNamingOption="true" default="true"/>
+				<releaseNumber visible="true" inNamingOption="true" default="false"/>
+				<languageNumber visible="true" inNamingOption="true" default="false"/>
+				<comment visible="true" inNamingOption="true" default="false"/>
+				<romCRC visible="true" inNamingOption="true" default="true"/>
+				<im1CRC visible="true" inNamingOption="false" default="false"/>
+				<im2CRC visible="true" inNamingOption="false" default="false"/>
+				<languages visible="true" inNamingOption="true" default="true"/>
+			</infos>
+			<canOpen>
+				<extension>.bin</extension>
+				<extension>.img</extension>
+				<extension>.dsk</extension>
+			</canOpen>
+			<newDat>
+	 			<datVersionURL>URL_TO_VERSION_FILE</datVersionURL>
+				<datURL fileName="FILENAME">URL_TO_NEWEST_VERSION</datURL>
+				<imURL>URL_TO_IMAGES</imURL>
+			</newDat>
+			<search>
+				<to value="location" default="true" auto="true"/>
+				<to value="romSize" default="true" auto="false">
+	                <find operation="=" value="1048576">8Mbits</find>
+	                <find operation="=" value="2097152">16Mbits</find>
+	                <find operation="=" value="4194304">32Mbits</find>
+					<find operation="=" value="8388608">64Mbits</find>
+					<find operation="=" value="16777216">128Mbits</find>
+					<find operation="=" value="33554432">256Mbits</find>
+					<find operation="=" value="67108864">512Mbits</find>
+					<find operation="=" value="134217728">1024Mbits</find>
+	                <find operation="=" value="268435456">2048Mbits</find>
+	                <find operation="=" value="536870912">4096Mbits</find>
+				</to>
+				<to value="languages" default="true" auto="true"/>
+				<to value="saveType" default="true" auto="false">
+					<find operation="inNoCase" value="EEPROM - 4 kbit">Eeprom - 4 kbit</find>
+					<find operation="inNoCase" value="EEPROM - 64 kbit">Eeprom - 64 kbit</find>
+					<find operation="inNoCase" value="EEPROM - 512 kbit">Eeprom - 512 kbit</find>
+					<find operation="inNoCase" value="FLASH - 2 mbit">Flash - 2 mbit</find>
+					<find operation="inNoCase" value="FLASH - 4 mbit">Flash - 4 mbit</find>
+	                <find operation="inNoCase" value="FLASH - 8 mbit">Flash - 8 mbit</find>
+	                <find operation="inNoCase" value="FLASH - 64 mbit">Flash - 64 mbit</find>
+					<find operation="inNoCase" value="NONE">None</find>
+					<find operation="inNoCase" value="TBC">TBC</find>
+				</to>
+				<to value="publisher" default="true" auto="true"/>
+				<to value="sourceRom" default="true" auto="true"/>
+			</search>
+			<romTitle>%e %n %o%m</romTitle>
+		</configuration>
+		<games>
+			<game>
+				<imageNumber>1</imageNumber>
+				<releaseNumber>1</releaseNumber>
+				<title>GAMENAME</title>
+				<saveType>None</saveType>
+				<romSize>16777216</romSize>
+				<publisher>PUBLISHER</publisher>
+				<location>1</location>
+				<sourceRom>RELEASE</sourceRom>
+				<language>2</language>
+				<files>
+					<romCRC extension=".bin">ABCD01234</romCRC>
+				</files>
+				<im1CRC>789F71C4</im1CRC>
+				<im2CRC>633C8693</im2CRC>
+				<comment>x001</comment>
+				<duplicateID>30</duplicateID>
+			</game>
+		</games>
+		<gui>
+			<images width="478" height="386">
+				<image x="0" y="0" width="214" height="384"/>
+				<image x="220" y="0" width="256" height="384"/>
+			</images>
+		</gui>
+	</dat>
+
+There are not many file managers that still use this format, though as previously mentioned, there are some emulators and frontends that use its advanced features. SabreTools can read and partially write to this format.
 
 ## RomCenter Format
 
-The [http://www.romcenter.com/](RomCenter) DAT format is not like most of the others since it is derived from standard INI files, but has a strict set of sections and possible name/value pairs. Similar to the ClrMamePro format above, it is meant to be easily created and edited manually but is more easily parsed (in theory) due to the standardized INI format that it follows. The only caveat is that individual file information lines use a special deliminating character (¬) that makes manual editing tricky unless you have that to hand. 
+The [RomCenter](http://www.romcenter.com/) DAT format is not like most of the others since it is derived from standard INI files, but has a strict set of sections and possible name/value pairs. Similar to the ClrMamePro format above, it is meant to be easily created and edited manually but is more easily parsed (in theory) due to the standardized INI format that it follows. The only caveat is that individual file information lines use a special deliminating character (¬) that makes manual editing tricky unless you have that to hand. 
 
 The four different sections have similar usage to what can be found in all other DAT formats, with a special exception being DAT/plugin, which is unique to RomCenter. The CREDITS, DAT, and EMULATOR sections comprise of the header, which also includes the DAT/split and DAT/merge fields, which are the equivalent to `forcemerging split` and `forcemerging merge` in the other formats and are thus mutually exclusive.
 
