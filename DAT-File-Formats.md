@@ -47,7 +47,7 @@ The [https://mamedev.emulab.it/clrmamepro/](ClrMamePro) DAT format is considered
 
 ## Logiqx XML Format
 
-Originally based on work by Logiqx, this file format that uses XML instead of the proprietary ClrMamePro format. This makes parsing it much easier since it can be read by any XML parser and requires a strict format to be followed. However, this same structure makes it difficult to add information to or create by hand since each item has to be wrapped in the proper XML tags.
+Originally based on work by Logiqx, this file format that uses XML instead of the proprietary ClrMamePro format. This makes parsing it much easier since it can be read by any XML parser and requires a strict format to be followed. However, this same structure makes it difficult to add information to or create by hand since each item has to be wrapped in the proper XML tags. Also note that the newer versions of the RomCenter DAT format use this as a basis and can be used interchangeably.
 
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE datafile PUBLIC "-//Logiqx//DTD ROM Management Datafile//EN" "http://www.logiqx.com/Dats/datafile.dtd">
@@ -168,9 +168,7 @@ The above XML DAT is based directly on the official DTD, as mirrored below:
 				<!ATTLIST archive name CDATA #REQUIRED>
 ## MAME Listroms Format
 
-Add information about the MAME Listroms format: human-readable and only includes CRC and SHA-1
-
-In more recent builds of [http://mamedev.org/](MAME), it is possible to run the command `mame.exe -listroms` and have it output a human-readable format that shows what files are needed for a given game. This tends to be the only way that this type of file is generated and for good reason: it is probably the worst type of file to parse for a program even though it is well-structured. For the sake of being complete, here is an example of a properly created MAME Listroms file. Note the complete absence of a header.
+In more recent builds of [http://mamedev.org/](MAME), it is possible to run the command `mame.exe -listroms` and have it output a human-readable format that shows what files are needed for a given game. This tends to be the only way that this type of file is generated and for good reason: it is probably the worst type of file to parse for a program even though it is well-structured. The only things included in this are the file names, their CRC and SHA-1 (if available) followed by some basic text for bad and missing dumps. For the sake of being complete, here is an example of a properly created MAME Listroms file. Note the complete absence of a header.
 
 	ROMs required for driver "GAMEWITHROMS".
 	Name                                   Size Checksum
